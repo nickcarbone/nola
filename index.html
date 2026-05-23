@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NOLA → Panhandle · May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F3ED;
+  --white: #FFFFFF;
+  --ink: #1A1510;
+  --muted: #6B6057;
+  --border: #E8E0D4;
+
+  --nola:       #1B1240;
+  --nola-mid:   #2E2060;
+  --nola-gold:  #C9A84C;
+  --nola-light: #F0EAF8;
+  --nola-pale:  #FAF8FF;
+
+  --drive:       #7A3410;
+  --drive-mid:   #B84E18;
+  --drive-light: #FDF0E6;
+
+  --orange:       #AD3A0E;
+  --orange-mid:   #D95825;
+  --orange-light: #FEF0E8;
+
+  --gulf:       #00515F;
+  --gulf-mid:   #007A8C;
+  --gulf-light: #E6F6F8;
+  --gulf-pale:  #F2FCFD;
+
+  --c-restaurant: #B84800;
+  --c-bar:        #5B2D82;
+  --c-brewery:    #3B6B1A;
+  --c-activity:   #00606E;
+  --c-kids:       #B5006B;
+  --c-music:      #1A4E9B;
+  --c-coffee:     #6B3A1A;
+  --c-transport:  #1A4A70;
+  --c-shop:       #2E6B50;
+
+  --badge-must:  #B52020;
+  --badge-book:  #A04400;
+  --badge-inkind: #2E6E30;
+  --badge-warn:  #B57000;
+  --badge-free:  #006E6E;
+  --badge-call:  #8B1A6B;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.08);
+  --shadow-sm: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: 80px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── HERO ─────────────────────────────────────── */
+.hero {
+  background: var(--nola);
+  color: var(--white);
+  padding: 48px 20px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 0%, rgba(201,168,76,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 100%, rgba(0,122,140,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nola-gold);
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.hero-title em { color: var(--nola-gold); font-style: italic; }
+.hero-dates {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.hero-travelers {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+}
+
+/* ── STICKY NAV ──────────────────────────────── */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nola);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  white-space: nowrap;
+  padding: 0 16px;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav a {
+  display: inline-block;
+  padding: 13px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.55);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.sticky-nav a:hover, .sticky-nav a.active {
+  color: var(--nola-gold);
+  border-bottom-color: var(--nola-gold);
+}
+
+/* ── SECTIONS ────────────────────────────────── */
+section { padding: 0 0 24px; }
+
+.section-banner {
+  padding: 28px 20px 20px;
+  position: relative;
+}
+.section-banner.nola    { background: var(--nola);    color: white; }
+.section-banner.drive   { background: var(--drive);   color: white; }
+.section-banner.orange  { background: var(--orange);  color: white; }
+.section-banner.gulf    { background: var(--gulf);    color: white; }
+.section-banner.logist  { background: var(--ink);     color: white; }
+
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.section-subtitle {
+  font-size: 13px;
+  opacity: 0.65;
+  margin-top: 6px;
+}
+
+.section-body { padding: 0 16px; }
+
+/* ── CARDS ───────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-header:active { background: #f5f0e8; }
+
+.card-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.card-chevron {
+  font-size: 18px;
+  color: var(--muted);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+.card.open .card-chevron { transform: rotate(180deg); }
+
+.card-body {
+  display: none;
+  border-top: 1px solid var(--border);
+}
+.card.open .card-body { display: block; }
+.card-body-inner { padding: 4px 0 8px; }
+
+/* Logistics / info card (always open) */
+.card.always-open .card-body { display: block; }
+.card.always-open .card-header { cursor: default; }
+.card.always-open .card-chevron { display: none; }
+
+/* ── LOGISTICS GRID ─────────────────────────── */
+.logist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
+}
+.logist-item {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+.logist-item.full { grid-column: 1 / -1; }
+.logist-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.logist-value {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.logist-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.logist-flag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  background: #FFF3CD;
+  color: #856404;
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-top: 4px;
+}
+
+/* ── HOTEL CARD ─────────────────────────────── */
+.hotel-card {
+  margin: 16px 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.hotel-card-top {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.hotel-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.hotel-tag.nola  { color: var(--nola-mid); }
+.hotel-tag.orange { color: var(--orange); }
+.hotel-tag.gulf  { color: var(--gulf-mid); }
+.hotel-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.hotel-address {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.hotel-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.hotel-meta-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.hotel-meta-item strong { font-weight: 600; }
+.hotel-actions {
+  padding: 12px 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── MAP EMBED ──────────────────────────────── */
+.map-frame {
+  width: 100%;
+  height: 180px;
+  border: none;
+  display: block;
+  background: #dde;
+}
+
+/* ── VENUE ITEMS ─────────────────────────────── */
+.venue {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  border-left: 3px solid transparent;
+}
+.venue:last-child { border-bottom: none; }
+.venue[data-type="restaurant"] { border-left-color: var(--c-restaurant); }
+.venue[data-type="bar"]        { border-left-color: var(--c-bar); }
+.venue[data-type="brewery"]    { border-left-color: var(--c-brewery); }
+.venue[data-type="activity"]   { border-left-color: var(--c-activity); }
+.venue[data-type="kids"]       { border-left-color: var(--c-kids); }
+.venue[data-type="music"]      { border-left-color: var(--c-music); }
+.venue[data-type="coffee"]     { border-left-color: var(--c-coffee); }
+.venue[data-type="transport"]  { border-left-color: var(--c-transport); }
+.venue[data-type="shop"]       { border-left-color: var(--c-shop); }
+
+.venue-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.venue-left { display: flex; gap: 8px; align-items: flex-start; flex: 1; }
+.venue-icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+.venue-name { font-weight: 600; font-size: 14px; line-height: 1.25; }
+.venue-meta { font-size: 11px; color: var(--muted); }
+.venue-note { font-size: 13px; color: var(--muted); margin-top: 4px; margin-left: 24px; line-height: 1.45; }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; margin-left: 24px; }
+.badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: white;
+}
+.badge.must    { background: var(--badge-must); }
+.badge.book    { background: var(--badge-book); }
+.badge.inkind  { background: var(--badge-inkind); }
+.badge.warn    { background: var(--badge-warn); }
+.badge.free    { background: var(--badge-free); }
+.badge.call    { background: var(--badge-call); }
+.badge.note    { background: #7A7060; }
+
+.venue-actions { margin-top: 8px; margin-left: 24px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s;
+}
+.btn:active { opacity: 0.75; }
+
+.btn-nav  { background: var(--ink); color: white; }
+.btn-nav.nola   { background: var(--nola); }
+.btn-nav.gulf   { background: var(--gulf); }
+.btn-nav.orange { background: var(--orange); }
+.btn-nav.drive  { background: var(--drive); }
+.btn-map  { background: var(--bg); border: 1px solid var(--border); color: var(--ink); }
+.btn-book { background: #A04400; color: white; }
+
+/* ── TIME LABEL ─────────────────────────────── */
+.time-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 16px 4px;
+  display: block;
+}
+
+/* ── SECTION DIVIDER ────────────────────────── */
+.section-note {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.section-note strong { color: var(--ink); }
+
+/* ── WARNING BOX ────────────────────────────── */
+.warn-box {
+  background: #FFF8E6;
+  border-left: 3px solid #C27500;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 14px;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.warn-box strong { color: #7A4400; }
+
+/* ── ROUTE CARD ─────────────────────────────── */
+.route-stop {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.route-stop:last-child { border-bottom: none; }
+.route-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.route-dot.nola   { background: var(--nola);   color: white; }
+.route-dot.ms     { background: var(--drive);  color: white; }
+.route-dot.al     { background: var(--orange); color: white; }
+.route-dot.fl     { background: var(--gulf);   color: white; }
+.route-info {}
+.route-place { font-weight: 600; font-size: 14px; }
+.route-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ── BACK TO TOP ────────────────────────────── */
+#back-top {
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--ink); color: white;
+  border: none; border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  cursor: pointer;
+  opacity: 0; transition: opacity 0.3s;
+  z-index: 200;
+  -webkit-tap-highlight-color: transparent;
+}
+#back-top.visible { opacity: 1; }
+
+/* ── LEGEND ─────────────────────────────────── */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 12px 16px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+}
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+
+/* ── FOOTER ─────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ══════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-eyebrow">Family Road Trip · 2026</div>
+  <div class="hero-title">New Orleans<br>→ <em>Panhandle</em></div>
+  <div class="hero-dates">May 24 – June 1, 2026 · 9 Days</div>
+  <div class="hero-travelers">Nick · Natalie · Julian</div>
+</header>
+
+<!-- ═══ STICKY NAV ════════════════════════════════════ -->
+<nav class="sticky-nav" id="main-nav">
+  <a href="#logistics">✈️ Logistics</a>
+  <a href="#nola">🎷 New Orleans</a>
+  <a href="#drive">🚗 The Drive</a>
+  <a href="#orange">🏖️ Orange Beach</a>
+  <a href="#pensacola">🌊 Pensacola</a>
+</nav>
+
+<!-- ═══ LOGISTICS ══════════════════════════════════════ -->
+<section id="logistics">
+  <div class="section-banner logist">
+    <div class="section-eyebrow">Quick Reference</div>
+    <div class="section-title">Flights &amp; Car</div>
+    <div class="section-subtitle">Everything in one place</div>
+  </div>
+  <div class="section-body">
+
+    <!-- Flight Out -->
+    <div class="card always-open">
+      <div class="card-header">
+        <div>
+          <div class="card-label">✈️ Outbound Flight</div>
+          <div class="card-title">DCA → MSY</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="logist-grid">
+          <div class="logist-item"><div class="logist-label">Airline</div><div class="logist-value">American Airlines</div></div>
+          <div class="logist-item"><div class="logist-label">Date</div><div class="logist-value">Sun, May 24</div></div>
+          <div class="logist-item"><div class="logist-label">Departs</div><div class="logist-value">11:50 AM</div><div class="logist-sub">Reagan National (DCA)</div></div>
+          <div class="logist-item"><div class="logist-label">Arrives</div><div class="logist-value">1:30 PM</div><div class="logist-sub">Louis Armstrong (MSY)</div></div>
+          <div class="logist-item full"><div class="logist-label">Note</div><div class="logist-value" style="font-size:13px;font-weight:400;">No rental car on arrival. Uber/Lyft to hotel (~$40, 30–40 min). Budget for Memorial Day traffic.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight Home -->
+    <div class="card always-open">
+      <div class="card-header">
+        <div>
+          <div class="card-label">✈️ Return Flight</div>
+          <div class="card-title">VPS → DCA</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="logist-grid">
+          <div class="logist-item"><div class="logist-label">Airline</div><div class="logist-value">Southwest</div></div>
+          <div class="logist-item"><div class="logist-label">Date</div><div class="logist-value">Mon, Jun 1</div></div>
+          <div class="logist-item"><div class="logist-label">Departs</div><div class="logist-value">6:15 PM</div><div class="logist-sub">Destin–Ft Walton (VPS)</div></div>
+          <div class="logist-item"><div class="logist-label">Arrives</div><div class="logist-value">11:50 PM</div><div class="logist-sub">Reagan National (DCA)</div></div>
+          <div class="logist-item"><div class="logist-label">Stop</div><div class="logist-value">1 Stop · BNA (1h 15m)</div></div>
+          <div class="logist-item"><div class="logist-label">At Airport By</div><div class="logist-value">4:45 PM</div><div class="logist-sub">Leave condo area by 3:00 PM</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Car Rental -->
+    <div class="card always-open">
+      <div class="card-header">
+        <div>
+          <div class="card-label">🚗 Car Rental</div>
+          <div class="card-title">Hertz · L5941763582</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="logist-grid">
+          <div class="logist-item"><div class="logist-label">Pick Up</div><div class="logist-value">Wed, May 27</div><div class="logist-sub">9:00 AM</div></div>
+          <div class="logist-item"><div class="logist-label">Drop Off</div><div class="logist-value">Mon, Jun 1</div><div class="logist-sub">5:00 PM</div></div>
+          <div class="logist-item full"><div class="logist-label">Pick Up Location</div><div class="logist-value">901 Convention Center Blvd, New Orleans, LA</div>
+            <div class="logist-sub" style="margin-top:6px;">
+              <a class="btn btn-nav" href="https://maps.google.com/?q=901+Convention+Center+Blvd+New+Orleans+LA" target="_blank">📍 Navigate</a>
+            </div>
+          </div>
+          <div class="logist-item full"><div class="logist-label">Drop Off Location</div><div class="logist-value">1701 Hwy 85 N, Fort Walton Beach, FL (VPS Airport)</div>
+            <div class="logist-sub" style="margin-top:6px;">
+              <a class="btn btn-nav" href="https://maps.google.com/?q=Hertz+Destin+Fort+Walton+Beach+Airport+VPS" target="_blank">📍 Navigate</a>
+            </div>
+          </div>
+        </div>
+        <div class="warn-box" style="margin:0 14px 14px;">
+          ⚠️ <strong>No car Sun–Tue in NOLA.</strong> Everything is Uber, streetcar, or walking those first three days. Swamp tour must include hotel shuttle — confirm when booking.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /section-body -->
+</section>
+
+<!-- ═══ NEW ORLEANS ════════════════════════════════════ -->
+<section id="nola">
+  <div class="section-banner nola">
+    <div class="section-eyebrow">May 24 – 27 · 3 Nights</div>
+    <div class="section-title">New Orleans</div>
+    <div class="section-subtitle">Hotel Pontchartrain · Garden District</div>
+  </div>
+  <div class="section-body">
+
+    <!-- Hotel -->
+    <div class="hotel-card">
+      <div class="hotel-card-top">
+        <div class="hotel-tag nola">🏨 Your Hotel</div>
+        <div class="hotel-name">The Pontchartrain Hotel</div>
+        <div class="hotel-address">2031 St Charles Ave, New Orleans, LA 70130</div>
+        <div class="hotel-meta">
+          <div class="hotel-meta-item">Check-in <strong>May 24</strong></div>
+          <div class="hotel-meta-item">Check-out <strong>May 27</strong></div>
+          <div class="hotel-meta-item">🚋 Streetcar stop at front door</div>
+          <div class="hotel-meta-item">🍸 Hot Tin rooftop bar on site</div>
+        </div>
+      </div>
+      <div class="hotel-actions">
+        <a class="btn btn-nav nola" href="https://maps.google.com/?q=Hotel+Pontchartrain+2031+St+Charles+Ave+New+Orleans" target="_blank">📍 Navigate</a>
+        <a class="btn btn-map" href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55344.46!2d-90.07!3d29.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8620a405ba1d8939%3A0xa27b96a01fadb33a!2sNew+Orleans%2C+LA!5e0!3m2!1sen!2sus!4v1" target="_blank">🗺️ Area Map</a>
+      </div>
+      <iframe class="map-frame" src="https://www.google.com/maps?q=Hotel+Pontchartrain+New+Orleans&output=embed" loading="lazy" title="Hotel Pontchartrain map"></iframe>
+    </div>
+
+    <!-- Color legend -->
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c-restaurant)"></div>Restaurant</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c-bar)"></div>Bar</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c-brewery)"></div>Brewery</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c-activity)"></div>Activity</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c-kids)"></div>Kids</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c-music)"></div>Music</div>
+    </div>
+
+    <!-- ── SUNDAY MAY 24 ── -->
+    <div class="card open" id="day-sun">
+      <div class="card-header" onclick="toggleCard('day-sun')">
+        <div>
+          <div class="card-label">Day 1 · Arrive</div>
+          <div class="card-title">Sunday, May 24</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+
+          <span class="time-label">1:30 PM · Land at MSY</span>
+          <div class="venue" data-type="transport">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🚕</span><div><div class="venue-name">Uber/Lyft to Hotel</div><div class="venue-meta">~$40 · 30–40 min depending on traffic</div></div></div></div>
+            <p class="venue-note">Do not attempt public transit from the airport with luggage and a 4-year-old. Budget extra time — it's Memorial Day Sunday.</p>
+          </div>
+
+          <span class="time-label">~3:30 PM · Arrive &amp; Decompress</span>
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🌆</span><div><div class="venue-name">Hot Tin Rooftop Bar</div><div class="venue-meta">Hotel Pontchartrain · 11th Floor</div></div></div></div>
+            <p class="venue-note">First move: drop bags, go straight up. 270° views of the river and city. Drinks. You're here. This is the decompression ritual.</p>
+            <div class="badge-row"><span class="badge note">On Site</span></div>
+          </div>
+
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🥃</span><div><div class="venue-name">The Columns Hotel Bar</div><div class="venue-meta">3811 St Charles Ave · 5 min walk</div></div></div></div>
+            <p class="venue-note">Swanky Garden District porch bar. Great opening-night drink option before dinner. Gorgeous old hotel building.</p>
+            <div class="badge-row"><span class="badge inkind">InKind</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=The+Columns+Hotel+3811+St+Charles+Ave+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Evening · Dinner</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍽️</span><div><div class="venue-name">Boucherie</div><div class="venue-meta">8115 Jeannette St · 5 min walk</div></div></div></div>
+            <p class="venue-note">Neighborhood-scale, excellent Creole-influenced cooking. Not touristy. Kid-welcoming. Perfect low-key arrival night dinner.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Boucherie+8115+Jeannette+St+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Optional · If Energy Holds</span>
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">👻</span><div><div class="venue-name">Ghost City Tours</div><div class="venue-meta">French Quarter · 6 PM or 8 PM departure</div></div></div></div>
+            <p class="venue-note">Family-friendly ghost tour. Julian is FREE (under 5). LaLaurie Mansion on the route. The 6 PM slot works perfectly with his bedtime. One of you can go while the other settles Julian.</p>
+            <div class="badge-row"><span class="badge free">Free for Julian</span><span class="badge book">Book Ahead</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Ghost+City+Tours+New+Orleans" target="_blank">📍 Find Them</a></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MONDAY MAY 25 ── -->
+    <div class="card open" id="day-mon">
+      <div class="card-header" onclick="toggleCard('day-mon')">
+        <div>
+          <div class="card-label">Day 2 · Memorial Day</div>
+          <div class="card-title">Monday, May 25</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+
+          <div class="warn-box">⚠️ <strong>Swamp tour must include hotel shuttle.</strong> Book Jean Lafitte or Gators &amp; Ghosts with pickup add-on. Call to confirm airboat is OK for a 4-year-old — if not, the covered pontoon is still great.</div>
+
+          <span class="time-label">~8:30 AM · Shuttle Pickup</span>
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🐊</span><div><div class="venue-name">Jean Lafitte Swamp &amp; Airboat Tour</div><div class="venue-meta">25 min from Quarter · Hotel shuttle included</div></div></div></div>
+            <p class="venue-note">Inside Jean Lafitte National Historical Park. Back bayou wildlife, gators, herons, cypress swamp. Back in the city by 1 PM. Book the 9:45 AM departure.</p>
+            <div class="badge-row"><span class="badge must">Must-Do</span><span class="badge book">Book Now — Add Shuttle</span><span class="badge call">Call Re: Age 4</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Jean+Lafitte+Swamp+Tours+New+Orleans" target="_blank">📍 Find Them</a></div>
+          </div>
+
+          <span class="time-label">~1:30 PM · Lunch</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍗</span><div><div class="venue-name">Willie Mae's Scotch House</div><div class="venue-meta">2401 St Ann St, Tremé · Uber ~15 min</div></div></div></div>
+            <p class="venue-note">Legendary fried chicken. Lines build fast — arrive by 1:30 PM. Closes at 5 PM. Get the chicken, red beans, corn. Budget an hour including wait. Worth every minute.</p>
+            <div class="badge-row"><span class="badge must">Must-Do</span><span class="badge inkind">InKind</span><span class="badge warn">Arrive Early · Long Lines</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Willie+Mae%27s+Scotch+House+2401+St+Ann+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Afternoon · French Quarter</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">☕</span><div><div class="venue-name">Café du Monde</div><div class="venue-meta">800 Decatur St · French Quarter</div></div></div></div>
+            <p class="venue-note">Beignets. Café au lait. Powdered sugar everywhere. Jackson Square right outside. This is the correct New Orleans experience. Do it properly.</p>
+            <div class="badge-row"><span class="badge must">Must-Do</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Cafe+du+Monde+800+Decatur+St+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🥖</span><div><div class="venue-name">Central Grocery &amp; Deli</div><div class="venue-meta">923 Decatur St · French Quarter</div></div></div></div>
+            <p class="venue-note">Original muffuletta since 1906. Get one to split while walking. A New Orleans institution you shouldn't skip.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Central+Grocery+923+Decatur+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">5:45 PM · Book This</span>
+          <div class="venue" data-type="music">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🎺</span><div><div class="venue-name">Preservation Hall · Early Show</div><div class="venue-meta">726 St Peter St · 5:45 PM family set</div></div></div></div>
+            <p class="venue-note">The 5:45 PM early show is specifically for families — shorter, more accessible, done by 6:45 PM so you still have the whole evening. THE New Orleans live music experience done right.</p>
+            <div class="badge-row"><span class="badge must">Must-Do</span><span class="badge book">Book Ahead</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Preservation+Hall+726+St+Peter+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Evening · Bar Crawl</span>
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🎠</span><div><div class="venue-name">Carousel Bar &amp; Lounge</div><div class="venue-meta">214 Royal St · Hotel Monteleone</div></div></div></div>
+            <p class="venue-note">A 25-seat revolving carousel bar that completes a rotation every 15 minutes. Order the Vieux Carré — invented here. Getting a seat at the bar is half the fun.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Carousel+Bar+Hotel+Monteleone+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🏴‍☠️</span><div><div class="venue-name">Lafitte's Blacksmith Shop Bar</div><div class="venue-meta">941 Bourbon St · Oldest bar in America</div></div></div></div>
+            <p class="venue-note">Candlelit (no electricity), one of the oldest structures in the US. Haunted by a pirate who appears in the fireplace. Genuinely atmospheric. Happy hour early.</p>
+            <div class="badge-row"><span class="badge note">Haunted · Cash Friendly</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Lafitte%27s+Blacksmith+Shop+941+Bourbon+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🥃</span><div><div class="venue-name">Napoleon House</div><div class="venue-meta">500 Chartres St · French Quarter</div></div></div></div>
+            <p class="venue-note">Order the Pimm's cup. Beautiful crumbling courtyard building. A true French Quarter standby since 1794.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Napoleon+House+500+Chartres+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Dinner</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍔</span><div><div class="venue-name">Port of Call</div><div class="venue-meta">838 Esplanade Ave</div></div></div></div>
+            <p class="venue-note">Best burgers in NOLA + the pirate cocktail ("used as a last request by pirates condemned to walk the plank"). Cash-friendly, reliably great, no-frills.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Port+of+Call+838+Esplanade+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Late Evening Option</span>
+          <div class="venue" data-type="music">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🎷</span><div><div class="venue-name">Frenchmen Street</div><div class="venue-meta">Marigny neighborhood · 10 min from Quarter</div></div></div></div>
+            <p class="venue-note">Where locals actually go. Marigny Brasserie for calmer jazz over dinner, or stand outside the Spotted Cat / d.b.a. and listen for free. Stay as late as you want — Julian's schedule gives you until 10 PM.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Frenchmen+Street+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TUESDAY MAY 26 ── -->
+    <div class="card open" id="day-tue">
+      <div class="card-header" onclick="toggleCard('day-tue')">
+        <div>
+          <div class="card-label">Day 3 · Uptown</div>
+          <div class="card-title">Tuesday, May 26</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+
+          <span class="time-label">Morning · Breakfast</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🥐</span><div><div class="venue-name">Croissant D'Or Patisserie</div><div class="venue-meta">617 Ursulines Ave · French Quarter</div></div></div></div>
+            <p class="venue-note">Best croissants in New Orleans. Simple, perfect, very French. Good quick start before City Park.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Croissant+D%27Or+617+Ursulines+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">9:30 AM → City Park · Uber ~15 min</span>
+          <div class="venue" data-type="kids">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🚂</span><div><div class="venue-name">Train Garden</div><div class="venue-meta">City Park · Botanical Garden</div></div></div></div>
+            <p class="venue-note">A massive meticulously built model railroad with Louisiana landmarks in miniature. Julian will be transfixed. Free, outdoors.</p>
+            <div class="badge-row"><span class="badge must">Must-Do for Julian</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Train+Garden+City+Park+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="kids">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🎠</span><div><div class="venue-name">Storyland &amp; Carousel Gardens</div><div class="venue-meta">City Park · Same area</div></div></div></div>
+            <p class="venue-note">Fairy-tale themed playground + amusement park carousel. Walk between them and the Train Garden — they're all in the same zone of City Park.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Storyland+City+Park+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🎵</span><div><div class="venue-name">The Singing Oak</div><div class="venue-meta">City Park · Near Big Lake</div></div></div></div>
+            <p class="venue-note">A massive live oak tree hung with wind chime tubes. The sound is genuinely otherworldly. 5 minutes from the Train Garden.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Singing+Oak+City+Park+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🖼️</span><div><div class="venue-name">NOMA Sculpture Garden</div><div class="venue-meta">City Park · Free</div></div></div></div>
+            <p class="venue-note">The sculpture garden outside NOMA (New Orleans Museum of Art) is free, beautiful, and great to wander with a kid. Skip the museum itself — the garden is the move.</p>
+            <div class="badge-row"><span class="badge free">Free</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=NOMA+Sculpture+Garden+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="coffee">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">☕</span><div><div class="venue-name">Café du Monde · City Park</div><div class="venue-meta">City Park location</div></div></div></div>
+            <p class="venue-note">Second beignets. Different location from the original, same recipe, shorter lines. Perfect City Park mid-morning treat.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Cafe+du+Monde+City+Park+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Noon → Back to Garden District · Streetcar</span>
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🪦</span><div><div class="venue-name">Lafayette Cemetery No. 1</div><div class="venue-meta">1400 Washington Ave · Free</div></div></div></div>
+            <p class="venue-note">Above-ground tombs, beautiful old oaks, eerie and gorgeous. Free, self-guided, 20 minutes. Walk here directly before Commander's — it's across the street.</p>
+            <div class="badge-row"><span class="badge free">Free</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Lafayette+Cemetery+Washington+Ave+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">12:30 PM · Splurge Lunch</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍸</span><div><div class="venue-name">Commander's Palace</div><div class="venue-meta">1403 Washington Ave · BOOK NOW</div></div></div></div>
+            <p class="venue-note">25-cent lunch martinis Mon–Fri. Turtle soup, Gulf fish, bread pudding soufflé. One of the truly great American dining experiences. Kid-welcoming despite the tablecloths. Book the reservation before you leave home.</p>
+            <div class="badge-row"><span class="badge must">Must-Do</span><span class="badge book">Book Now — OpenTable</span></div>
+            <div class="venue-actions">
+              <a class="btn btn-nav nola" href="https://maps.google.com/?q=Commander%27s+Palace+1403+Washington+Ave+New+Orleans" target="_blank">📍 Navigate</a>
+              <a class="btn btn-book" href="https://www.opentable.com/commanders-palace" target="_blank">🗓️ Book on OpenTable</a>
+            </div>
+          </div>
+
+          <span class="time-label">Afternoon · Magazine Street</span>
+          <div class="venue" data-type="shop">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">📚</span><div><div class="venue-name">Garden District Book Shop</div><div class="venue-meta">2727 Prytania St · Near Commander's</div></div></div></div>
+            <p class="venue-note">Excellent independent bookshop, strong NOLA fiction section. Worth browsing. Walking distance from Commander's.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Garden+District+Book+Shop+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <div class="venue" data-type="shop">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🌶️</span><div><div class="venue-name">Pepper Palace</div><div class="venue-meta">Hot sauce · Magazine Street area</div></div></div></div>
+            <p class="venue-note">Nick — hot sauce mecca. Pick up something you can't get at home.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Pepper+Palace+Magazine+Street+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Late Afternoon</span>
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍹</span><div><div class="venue-name">Beachbum Berry's Latitude 29</div><div class="venue-meta">321 N Peters St · Tiki Happy Hour</div></div></div></div>
+            <p class="venue-note">Serious tiki bar from a James Beard-recognized cocktail historian. Happy hour drinks are exceptional. Fits perfectly with the trip's NOLA-to-Gulf-Coast arc.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Latitude+29+321+N+Peters+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">Sunset</span>
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🌅</span><div><div class="venue-name">Hot Tin Rooftop Bar</div><div class="venue-meta">Hotel Pontchartrain · On Site</div></div></div></div>
+            <p class="venue-note">Tonight's the night to linger. River views, city lights. Close out the NOLA evening here then decide whether to go back out.</p>
+            <div class="badge-row"><span class="badge note">On Site</span></div>
+          </div>
+
+          <span class="time-label">Optional Evening</span>
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🏛️</span><div><div class="venue-name">Sazerac Bar · The Roosevelt Hotel</div><div class="venue-meta">130 Roosevelt Way · CBD</div></div></div></div>
+            <p class="venue-note">Stately, grand, excellent cocktails. Women were banned from this bar until 1949 — worth knowing before you sit down. 15-min Uber.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Sazerac+Bar+Roosevelt+Hotel+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WEDNESDAY MAY 27 ── -->
+    <div class="card open" id="day-wed">
+      <div class="card-header" onclick="toggleCard('day-wed')">
+        <div>
+          <div class="card-label">Day 4 · Departure Morning</div>
+          <div class="card-title">Wednesday, May 27</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+
+          <span class="time-label">Morning · Breakfast</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍳</span><div><div class="venue-name">Ruby Slipper Café</div><div class="venue-meta">Multiple locations · Magazine St nearest</div></div></div></div>
+            <p class="venue-note">Solid brunch, great biscuits and eggs. Easy, fast, good. Perfect departure morning fuel.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Ruby+Slipper+Cafe+New+Orleans+Magazine" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">En Route to Hertz · Optional</span>
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🏛️</span><div><div class="venue-name">Sazerac House</div><div class="venue-meta">101 Magazine St · Free Museum</div></div></div></div>
+            <p class="venue-note">Free museum of spirits history near the CBD. Quick, genuinely interesting, very NOLA. On the walk to the Hertz pickup.</p>
+            <div class="badge-row"><span class="badge free">Free</span></div>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Sazerac+House+101+Magazine+St+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">9:00 AM · Pick Up Car</span>
+          <div class="venue" data-type="transport">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🚗</span><div><div class="venue-name">Hertz · Convention Center</div><div class="venue-meta">901 Convention Center Blvd · Confirmation L5941763582</div></div></div></div>
+            <p class="venue-note">Uber from hotel to Hertz (~$12, 10 min). You officially have a car. Load it up.</p>
+            <div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Hertz+901+Convention+Center+Blvd+New+Orleans" target="_blank">📍 Navigate</a></div>
+          </div>
+
+          <span class="time-label">11:00 AM · Last NOLA Meal</span>
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍖</span><div><div class="venue-name">Cochon</div><div class="venue-meta">930 Tchoupitoulas St · 5 min from Hertz</div></div></div></div>
+            <p class="venue-note">Arrive at 11 AM when they open — guaranteed table. Whole hog dishes, cracklins, boudin, roasted oysters, the rabbit and dumplings. One of the best restaurants in New Orleans. Book ahead.</p>
+            <div class="badge-row"><span class="badge must">Must-Do</span><span class="badge book">Book via Resy</span></div>
+            <div class="venue-actions">
+              <a class="btn btn-nav nola" href="https://maps.google.com/?q=Cochon+930+Tchoupitoulas+New+Orleans" target="_blank">📍 Navigate</a>
+              <a class="btn btn-book" href="https://resy.com/cities/new-orleans/cochon" target="_blank">🗓️ Book on Resy</a>
+            </div>
+          </div>
+
+          <span class="time-label">~12:30 PM · Hit the Road</span>
+          <div class="venue" data-type="transport">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🛣️</span><div><div class="venue-name">New Orleans → Orange Beach</div><div class="venue-meta">I-10 East · ~3 hrs direct</div></div></div></div>
+            <p class="venue-note">With stops, budget 4–5 hours. See Drive section below for brewery and coastal stops along the way.</p>
+            <div class="venue-actions"><a class="btn btn-nav drive" href="https://maps.google.com/maps/dir/New+Orleans,+LA/Orange+Beach,+AL" target="_blank">🗺️ Full Route</a></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- NOLA Extras -->
+    <div class="card" id="nola-extras">
+      <div class="card-header" onclick="toggleCard('nola-extras')">
+        <div>
+          <div class="card-label">Also On Your List</div>
+          <div class="card-title">More NOLA Options</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <span class="time-label">Breweries</span>
+          <div class="venue" data-type="brewery"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🍺</span><div><div class="venue-name">Urban South Brewery</div><div class="venue-meta">1645 Tchoupitoulas St · Bounce House Sundays</div></div></div></div><p class="venue-note">5 min from your hotel. Bounce house on Sundays (confirm if Memorial Day counts). Best family-friendly brewery option in NOLA.</p><div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Urban+South+Brewery+New+Orleans" target="_blank">📍 Navigate</a></div></div>
+          <div class="venue" data-type="brewery"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🍺</span><div><div class="venue-name">Fly Llama Brewing</div><div class="venue-meta">4.8 ⭐ · 390 reviews</div></div></div></div><p class="venue-note">Exceptionally well-rated for a craft brewery. Check location — worth the trip.</p><div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Fly+Llama+Brewing+New+Orleans" target="_blank">📍 Navigate</a></div></div>
+          <div class="venue" data-type="brewery"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🍺</span><div><div class="venue-name">Ecology Beer Creative</div><div class="venue-meta">Beer garden · Library bathroom</div></div></div></div><p class="venue-note">Beer garden with a library-themed bathroom. Exactly Nick's aesthetic.</p><div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Ecology+Beer+Creative+New+Orleans" target="_blank">📍 Navigate</a></div></div>
+          <span class="time-label">Food</span>
+          <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🥖</span><div><div class="venue-name">Parkway Bakery &amp; Tavern</div><div class="venue-meta">538 Hagan Ave · Obama's Fave Po'boy</div></div></div></div><p class="venue-note">Legendary roast beef po'boy. Worth a dedicated Uber. One of the originals.</p><div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Parkway+Bakery+538+Hagan+New+Orleans" target="_blank">📍 Navigate</a></div></div>
+          <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🌍</span><div><div class="venue-name">Bennachin</div><div class="venue-meta">West African · French Quarter area</div></div></div></div><p class="venue-note">Excellent West African restaurant — a genuinely different and delicious NOLA dining lane.</p><div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Bennachin+Restaurant+New+Orleans" target="_blank">📍 Navigate</a></div></div>
+          <div class="venue" data-type="music"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🎸</span><div><div class="venue-name">Tipitina's</div><div class="venue-meta">501 Napoleon Ave · Uptown</div></div></div></div><p class="venue-note">Legendary NOLA music venue. Check the schedule — if a good show is on during your visit, go.</p><div class="venue-actions"><a class="btn btn-nav nola" href="https://maps.google.com/?q=Tipitina%27s+501+Napoleon+Ave+New+Orleans" target="_blank">📍 Navigate</a></div></div>
+          <span class="time-label">Skip</span>
+          <div class="venue" data-type="bar"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🚫</span><div><div class="venue-name">Coop's Place</div><div class="venue-meta">21+ Only · Cannot bring Julian</div></div></div></div><p class="venue-note">Otherwise worth it (great alligator bites), but it's a 21+ establishment. Cross this off.</p><div class="badge-row"><span class="badge warn">21+ Only</span></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /section-body -->
+</section>
+
+<!-- ═══ THE DRIVE ══════════════════════════════════════ -->
+<section id="drive">
+  <div class="section-banner drive">
+    <div class="section-eyebrow">Wednesday, May 27</div>
+    <div class="section-title">The Drive</div>
+    <div class="section-subtitle">New Orleans → Orange Beach · ~3 hrs direct, 4–5 with stops</div>
+  </div>
+  <div class="section-body">
+
+    <div class="card always-open">
+      <div class="card-header">
+        <div>
+          <div class="card-label">Route Overview</div>
+          <div class="card-title">I-10 East</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <a class="btn btn-nav drive" style="margin:14px 16px 8px; display:inline-flex;" href="https://maps.google.com/maps/dir/New+Orleans,+LA/Kiln,+MS/Biloxi,+MS/Orange+Beach,+AL" target="_blank">🗺️ Open Full Route in Maps</a>
+        <div class="route-stop">
+          <div class="route-dot nola">🎷</div>
+          <div class="route-info"><div class="route-place">New Orleans, LA</div><div class="route-detail">Depart after Cochon ~12:30 PM</div></div>
+        </div>
+        <div class="route-stop">
+          <div class="route-dot ms">🍺</div>
+          <div class="route-info">
+            <div class="route-place">Lazy Magnolia Brewing · Kiln, MS</div>
+            <div class="route-detail">~45 min from NOLA · Exit I-10 at MS-43 N, 20 min north</div>
+            <div class="warn-box" style="margin-top:8px;">⚠️ <strong>Call ahead.</strong> Small MS brewery — may not be open Wednesdays. If open: go. The Southern Pecan Nut Brown Ale is an icon.</div>
+            <div style="margin-top:6px;"><a class="btn btn-nav drive" href="https://maps.google.com/?q=Lazy+Magnolia+Brewing+Kiln+Mississippi" target="_blank">📍 Navigate</a></div>
+          </div>
+        </div>
+        <div class="route-stop">
+          <div class="route-dot ms">🦐</div>
+          <div class="route-info">
+            <div class="route-place">Shaggy's Biloxi Beach · Biloxi, MS</div>
+            <div class="route-detail">US-90 coastal route · Great roadside seafood stop</div>
+            <p class="route-detail" style="margin-top:4px;">Casual waterfront seafood right on the Biloxi beach. Good mid-drive lunch or break. 4.8 stars and 34k reviews.</p>
+            <div style="margin-top:6px;"><a class="btn btn-nav drive" href="https://maps.google.com/?q=Shaggy%27s+Biloxi+Beach+Mississippi" target="_blank">📍 Navigate</a></div>
+          </div>
+        </div>
+        <div class="route-stop">
+          <div class="route-dot al">🏖️</div>
+          <div class="route-info"><div class="route-place">Orange Beach, AL</div><div class="route-detail">Arrive ~4–5 PM · Sleep Inn check-in at 3 PM</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ ORANGE BEACH ═══════════════════════════════════ -->
+<section id="orange">
+  <div class="section-banner orange">
+    <div class="section-eyebrow">May 27 Eve – May 28 Morning</div>
+    <div class="section-title">Orange Beach</div>
+    <div class="section-subtitle">Alabama Gulf Coast · Redneck Riviera</div>
+  </div>
+  <div class="section-body">
+
+    <div class="hotel-card">
+      <div class="hotel-card-top">
+        <div class="hotel-tag orange">🏨 Your Hotel</div>
+        <div class="hotel-name">Sleep Inn Orange Beach</div>
+        <div class="hotel-address">25400 Perdido Beach Blvd, Orange Beach, AL 36561</div>
+        <div class="hotel-meta">
+          <div class="hotel-meta-item">Check-in <strong>May 27 · 3:00 PM</strong></div>
+          <div class="hotel-meta-item">Check-out <strong>May 28 · 11:00 AM</strong></div>
+          <div class="hotel-meta-item">🏖️ Steps from the beach</div>
+        </div>
+      </div>
+      <div class="hotel-actions">
+        <a class="btn btn-nav orange" href="https://maps.google.com/?q=Sleep+Inn+25400+Perdido+Beach+Blvd+Orange+Beach+AL" target="_blank">📍 Navigate</a>
+      </div>
+      <iframe class="map-frame" src="https://www.google.com/maps?q=Orange+Beach+Alabama&output=embed" loading="lazy" title="Orange Beach map"></iframe>
+    </div>
+
+    <!-- Wed Evening -->
+    <div class="card open" id="day-orange-eve">
+      <div class="card-header" onclick="toggleCard('day-orange-eve')">
+        <div>
+          <div class="card-label">Wednesday Evening</div>
+          <div class="card-title">Arrival Night</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="venue" data-type="restaurant">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🦪</span><div><div class="venue-name">Doc's Seafood Shack &amp; Oyster Bar</div><div class="venue-meta">26029 Canal Rd · 4.5⭐ · 5,500+ reviews</div></div></div></div>
+            <p class="venue-note">The most reviewed seafood spot in Orange Beach for good reason. Casual, excellent Gulf oysters and seafood. Perfect arrival night dinner.</p>
+            <div class="venue-actions"><a class="btn btn-nav orange" href="https://maps.google.com/?q=Doc%27s+Seafood+Shack+Orange+Beach+AL" target="_blank">📍 Navigate</a></div>
+          </div>
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🌊</span><div><div class="venue-name">Evening Beach Walk</div><div class="venue-meta">Perdido Beach Blvd · Right outside hotel</div></div></div></div>
+            <p class="venue-note">Walk the beach after dinner. Gulf sunset from the Alabama coast is stunning and underrated. Julian can run.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thu Morning -->
+    <div class="card open" id="day-orange-morn">
+      <div class="card-header" onclick="toggleCard('day-orange-morn')">
+        <div>
+          <div class="card-label">Thursday Morning · Before Pensacola</div>
+          <div class="card-title">May 28 · Check-out 11 AM</div>
+        </div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="venue" data-type="activity">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🏖️</span><div><div class="venue-name">Morning Beach Swim</div><div class="venue-meta">Right outside hotel</div></div></div></div>
+            <p class="venue-note">Even an hour in the Gulf here is worth it. Alabama beaches are less crowded than the Florida side. White sand, emerald water, calm waves perfect for Julian.</p>
+          </div>
+          <div class="venue" data-type="bar">
+            <div class="venue-top"><div class="venue-left"><span class="venue-icon">🍹</span><div><div class="venue-name">Flora-Bama</div><div class="venue-meta">17401 Perdido Key Dr · On your route to Pensacola</div></div></div></div>
+            <p class="venue-note">Legendary state line bar straddling Alabama and Florida on Perdido Key. One of the great American dive bars. Stop for a morning Bloody Mary or beer on the way out — it's literally on your route.</p>
+            <div class="badge-row"><span class="badge must">Don't Skip</span></div>
+            <div class="venue-actions"><a class="btn btn-nav orange" href="https://maps.google.com/?q=Flora-Bama+Perdido+Key+FL" target="_blank">📍 Navigate</a></div>
+          </div>
+          <div class="section-note"><strong>Then:</strong> Continue east across Perdido Key to Pensacola Beach. ~45–60 min total. Condo check-in is after 4 PM — arrive whenever and use the beach until the keys are ready.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orange Beach Extras -->
+    <div class="card" id="orange-extras">
+      <div class="card-header" onclick="toggleCard('orange-extras')">
+        <div><div class="card-label">Also In the Area</div><div class="card-title">Other Options</div></div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🌊</span><div><div class="venue-name">Tacky Jacks</div><div class="venue-meta">27206 Canal Rd · Waterfront</div></div></div></div><p class="venue-note">Fun, kitschy waterfront seafood bar. Good backup if Doc's has a wait.</p><div class="venue-actions"><a class="btn btn-nav orange" href="https://maps.google.com/?q=Tacky+Jacks+Orange+Beach+AL" target="_blank">📍 Navigate</a></div></div>
+          <div class="venue" data-type="kids"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🎡</span><div><div class="venue-name">The Wharf</div><div class="venue-meta">Entertainment district · 112-ft Ferris wheel</div></div></div></div><p class="venue-note">Outdoor entertainment district on the Intracoastal. Ferris wheel, marina, restaurants. Good if you want a walkable evening activity for Julian.</p><div class="venue-actions"><a class="btn btn-nav orange" href="https://maps.google.com/?q=The+Wharf+Orange+Beach+AL" target="_blank">📍 Navigate</a></div></div>
+          <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🎸</span><div><div class="venue-name">The Hangout</div><div class="venue-meta">Gulf Shores · 20 min west</div></div></div></div><p class="venue-note">Live music on the beach, very kid-friendly atmosphere. Good if you arrive early enough Wednesday.</p><div class="venue-actions"><a class="btn btn-nav orange" href="https://maps.google.com/?q=The+Hangout+Gulf+Shores+AL" target="_blank">📍 Navigate</a></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PENSACOLA BEACH ══════════════════════════════════ -->
+<section id="pensacola">
+  <div class="section-banner gulf">
+    <div class="section-eyebrow">May 28 – June 1 · 4 Nights</div>
+    <div class="section-title">Pensacola Beach</div>
+    <div class="section-subtitle">Santa Rosa Island · Gulf Islands National Seashore</div>
+  </div>
+  <div class="section-body">
+
+    <div class="hotel-card">
+      <div class="hotel-card-top">
+        <div class="hotel-tag gulf">🏠 Your Condo</div>
+        <div class="hotel-name">Southern Vacation Rentals</div>
+        <div class="hotel-address">330 Fort Pickens Rd, Pensacola Beach, FL 32561</div>
+        <div class="hotel-meta">
+          <div class="hotel-meta-item">Check-in <strong>May 28 · After 4:00 PM</strong></div>
+          <div class="hotel-meta-item">Check-out <strong>Jun 1 · By 9:00 AM</strong></div>
+          <div class="hotel-meta-item">🏖️ 1 mile from Fort Pickens</div>
+          <div class="hotel-meta-item">🍳 Full kitchen — stock it!</div>
+          <div class="hotel-meta-item">🐶 Pet Friendly</div>
+        </div>
+      </div>
+      <div class="hotel-actions">
+        <a class="btn btn-nav gulf" href="https://maps.google.com/?q=330+Fort+Pickens+Rd+Pensacola+Beach+FL" target="_blank">📍 Navigate</a>
+      </div>
+      <div class="warn-box" style="margin:0 0 0;">
+        🛒 <strong>Grocery run before crossing to the island.</strong> Hit Publix on Pensacola's mainland before the bridge. You have a full kitchen — stock breakfasts, beach snacks, and 2 easy dinners. Saves real money.
+      </div>
+      <iframe class="map-frame" src="https://www.google.com/maps?q=Pensacola+Beach+Florida&output=embed" loading="lazy" title="Pensacola Beach map"></iframe>
+    </div>
+
+    <!-- Thu May 28 -->
+    <div class="card open" id="day-thu">
+      <div class="card-header" onclick="toggleCard('day-thu')">
+        <div><div class="card-label">Day 5 · Arrive Pensacola</div><div class="card-title">Thursday, May 28</div></div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <span class="time-label">Lunch Stop</span>
+        <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🏴‍☠️</span><div><div class="venue-name">Peg Leg Pete's</div><div class="venue-meta">1010 Fort Pickens Rd · Near condo · Pirate-themed</div></div></div></div><p class="venue-note">Pirate-themed, kids play area, right near your condo. Excellent oysters and Gulf shrimp. Julian will love it. Great first Pensacola Beach meal.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Peg+Leg+Pete%27s+1010+Fort+Pickens+Rd+Pensacola+Beach" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">Afternoon · Can't Check In Yet</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🏖️</span><div><div class="venue-name">Casino Beach</div><div class="venue-meta">Main public beach · Free parking</div></div></div></div><p class="venue-note">Park at Casino Beach, let Julian run the water for a couple hours. The Gulf here is calm, shallow, and that impossible shade of green. Perfect way to spend the 4 PM check-in gap.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Casino+Beach+Pensacola+Beach+FL" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">4:00 PM · Check In</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🌊</span><div><div class="venue-name">Explore the Fort Pickens Beach</div><div class="venue-meta">Right by your condo</div></div></div></div><p class="venue-note">The beach near your condo is part of Gulf Islands National Seashore — undeveloped, wild, uncrowded. No vendors, wide open sand. Walk down at dusk. Julian can run free.</p></div>
+      </div></div>
+    </div>
+
+    <!-- Fri May 29 -->
+    <div class="card open" id="day-fri">
+      <div class="card-header" onclick="toggleCard('day-fri')">
+        <div><div class="card-label">Day 6 · Big Day</div><div class="card-title">Friday, May 29</div></div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <span class="time-label">Morning Coffee · Near Condo</span>
+        <div class="venue" data-type="coffee"><div class="venue-top"><div class="venue-left"><span class="venue-icon">☕</span><div><div class="venue-name">The Local · The Squeeze · Bear Fruit Bowls</div><div class="venue-meta">Near Fort Pickens Rd area</div></div></div></div><p class="venue-note">Three good small coffee/breakfast spots near the condo. The Squeeze has smoothies and sangria too. The Squeeze and Bear Fruit are particularly well-reviewed.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=The+Squeeze+Pensacola+Beach+FL" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">9:00 AM → National Naval Aviation Museum</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">✈️</span><div><div class="venue-name">National Naval Aviation Museum</div><div class="venue-meta">1750 Radford Blvd, NAS Pensacola · FREE</div></div></div></div><p class="venue-note">4.8 ⭐ with nearly 12,000 reviews. One of the best free attractions in the American South. Full-size aircraft including Blue Angels jets, a flight simulator, outdoor aircraft. Julian will lose his mind. Nick will too. Plan 2.5–3 hours. Bring ID for base entry.</p><div class="badge-row"><span class="badge must">Top-3 Activity of the Trip</span><span class="badge free">Free</span></div><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=National+Naval+Aviation+Museum+Pensacola+FL" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">Also Nearby · Gulf Breeze Zoo</span>
+        <div class="venue" data-type="kids"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🦁</span><div><div class="venue-name">Gulf Breeze Zoo</div><div class="venue-meta">5701 Gulf Breeze Pkwy · 10 min from beach</div></div></div></div><p class="venue-note">Zoo with a little train — right up Julian's alley. 4.6 ⭐ with 6,000 reviews. Pair with the Aviation Museum if you have the energy, or save for another day.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Gulf+Breeze+Zoo+Florida" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">Afternoon</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🏖️</span><div><div class="venue-name">Beach Afternoon Near Condo</div><div class="venue-meta">Gulf Islands National Seashore</div></div></div></div><p class="venue-note">Come home, get in the water, do nothing. The natural seashore beach near your condo is spectacular. This is the effortless luxury part.</p></div>
+
+        <span class="time-label">Evening</span>
+        <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🦐</span><div><div class="venue-name">Flounders Chowder House</div><div class="venue-meta">800 Quietwater Beach Rd</div></div></div></div><p class="venue-note">Open since 1979. Outdoor seating on the sound. Great Gulf shrimp and chowder. Reliably excellent, family-welcoming, classic Pensacola Beach.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Flounders+Chowder+House+Pensacola+Beach" target="_blank">📍 Navigate</a></div></div>
+      </div></div>
+    </div>
+
+    <!-- Sat May 30 -->
+    <div class="card open" id="day-sat">
+      <div class="card-header" onclick="toggleCard('day-sat')">
+        <div><div class="card-label">Day 7 · Fort + Dolphins</div><div class="card-title">Saturday, May 30</div></div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <span class="time-label">Early Morning · Go Now, Before It's Hot</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🏰</span><div><div class="venue-name">Fort Pickens</div><div class="venue-meta">1400 Fort Pickens Rd · 1–2 mi from condo · $25/vehicle</div></div></div></div><p class="venue-note">Civil War-era masonry fort — tunnels, ramparts, massive gun batteries, views across the mouth of Pensacola Bay. Julian can explore freely through tunnels and hatches. Opens 7 AM. Go early. Budget 2 hours. Worth the national parks pass if you don't have one.</p><div class="badge-row"><span class="badge must">Must-Do</span></div><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Fort+Pickens+Pensacola+Beach+FL" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">Mid-Morning · Book This in Advance</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🐬</span><div><div class="venue-name">Dolphin Cruise</div><div class="venue-meta">Quietwater Beach Boardwalk · Various operators</div></div></div></div><p class="venue-note">90-minute Gulf cruise. Late May is peak dolphin season — sightings almost guaranteed. Julian at 4 seeing wild dolphins from a boat is a top-10 memory of this trip. Book any reputable operator from the boardwalk.</p><div class="badge-row"><span class="badge book">Book Now</span></div><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Quietwater+Beach+Boardwalk+Pensacola+Beach" target="_blank">📍 Boardwalk</a></div></div>
+
+        <span class="time-label">Afternoon · Boardwalk Area</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🚶</span><div><div class="venue-name">Quietwater Beach Boardwalk</div><div class="venue-meta">Bay side · Calmer water for Julian</div></div></div></div><p class="venue-note">The bay side of the island has calm shallow water, great for kids. Boardwalk shops, restaurants, and activity rentals. Good afternoon stroll.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Quietwater+Beach+Pensacola+Beach+FL" target="_blank">📍 Navigate</a></div></div>
+
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🏄</span><div><div class="venue-name">Paddleboard / Kayak Rentals</div><div class="venue-meta">Santa Rosa Sound · Multiple operators</div></div></div></div><p class="venue-note">The sound (bay side) is calm and shallow. You can easily paddle with Julian on the front of the board. Multiple rental spots on the boardwalk.</p></div>
+
+        <span class="time-label">Evening · Splurge Dinner</span>
+        <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🍽️</span><div><div class="venue-name">Salt</div><div class="venue-meta">Upscale · Pensacola Beach · Book Now</div></div></div></div><p class="venue-note">Your Pensacola Beach splurge meal. Well-reviewed, more upscale than the casual spots. Make a reservation before you leave home.</p><div class="badge-row"><span class="badge book">Reserve in Advance</span></div><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Salt+Restaurant+Pensacola+Beach+FL" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">After Dinner · Tiki Bar Hop</span>
+        <div class="venue" data-type="bar"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🍹</span><div><div class="venue-name">Bamboo Willie's · Sneaky Tiki · Paradise Bar</div><div class="venue-meta">Pensacola Beach strip</div></div></div></div><p class="venue-note">All casual waterfront bars within easy reach. Bamboo Willie's is the biggest name. Good post-dinner drinks with Julian still in tow until 10 PM.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Bamboo+Willie%27s+Pensacola+Beach" target="_blank">📍 Bamboo Willie's</a></div></div>
+      </div></div>
+    </div>
+
+    <!-- Sun May 31 -->
+    <div class="card open" id="day-sun2">
+      <div class="card-header" onclick="toggleCard('day-sun2')">
+        <div><div class="card-label">Day 8 · Slow Day</div><div class="card-title">Sunday, May 31</div></div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <div class="section-note"><strong>No agenda today.</strong> Make breakfast at the condo. Eat it on the porch. The Gulf isn't going anywhere.</div>
+
+        <span class="time-label">Morning</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">☀️</span><div><div class="venue-name">Condo Beach Morning</div><div class="venue-meta">Right outside your door</div></div></div></div><p class="venue-note">This is the morning where you do absolutely nothing except sit in the water and watch Julian play. No schedule. Bring the cooler.</p></div>
+
+        <span class="time-label">Optional Day Trip</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🏝️</span><div><div class="venue-name">Navarre Beach</div><div class="venue-meta">30 min east on Santa Rosa Island</div></div></div></div><p class="venue-note">The least developed stretch of the Emerald Coast. No high-rises, almost no commercial development. The Gulf here is pristine. If you want to feel like you've found something nobody else knows about, go here.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Navarre+Beach+Florida" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">Afternoon/Evening</span>
+        <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🦀</span><div><div class="venue-name">Peg Leg Pete's or Crabs! We Got Em</div><div class="venue-meta">Fort Pickens Rd area</div></div></div></div><p class="venue-note">Last evening — either Peg Leg Pete's again (Julian loves it) or Crabs! We Got Em for crab legs and seafood boils on the sound.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Crabs+We+Got+Em+Pensacola+Beach" target="_blank">📍 Crabs! We Got Em</a></div></div>
+
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🌅</span><div><div class="venue-name">Last Gulf Coast Sunset</div><div class="venue-meta">Right outside your condo</div></div></div></div><p class="venue-note">Go watch it. That's all.</p></div>
+      </div></div>
+    </div>
+
+    <!-- Mon June 1 -->
+    <div class="card open" id="day-mon2">
+      <div class="card-header" onclick="toggleCard('day-mon2')">
+        <div><div class="card-label">Day 9 · Departure</div><div class="card-title">Monday, June 1</div></div>
+        <span class="card-chevron">▾</span>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <div class="warn-box">⏰ <strong>Timeline:</strong> Checkout 9 AM → Be at VPS by 4:45 PM → Leave condo area by 3:00 PM. You have ~6 hours.</div>
+
+        <span class="time-label">9:00 AM · Pack Out</span>
+        <div class="venue" data-type="activity"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🌊</span><div><div class="venue-name">Last Beach Hour</div><div class="venue-meta">Before leaving the island</div></div></div></div><p class="venue-note">Pack the car, then walk back to the beach for 30 minutes. You'll be glad you did.</p></div>
+
+        <span class="time-label">Optional · On the Way to VPS</span>
+        <div class="venue" data-type="kids"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🐊</span><div><div class="venue-name">Fudpucker's Gator Park</div><div class="venue-meta">108 Santa Rosa Blvd, Fort Walton Beach · Near Airport</div></div></div></div><p class="venue-note">A beachside bar and grill with a live gator park. Julian can see and interact with actual alligators. It's near the VPS airport, making it a perfect last stop before drop-off.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Fudpucker%27s+Fort+Walton+Beach+FL" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">Lunch · En Route</span>
+        <div class="venue" data-type="restaurant"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🍤</span><div><div class="venue-name">Last Gulf Seafood Stop</div><div class="venue-meta">Fort Walton Beach area</div></div></div></div><p class="venue-note">Grab one last shrimp basket or grouper sandwich on the drive to VPS. Plenty of casual spots along Hwy 98 in Fort Walton Beach.</p><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=seafood+Fort+Walton+Beach+FL" target="_blank">📍 Search Nearby</a></div></div>
+
+        <span class="time-label">5:00 PM · Return Car</span>
+        <div class="venue" data-type="transport"><div class="venue-top"><div class="venue-left"><span class="venue-icon">🚗</span><div><div class="venue-name">Hertz Drop-off · VPS Airport</div><div class="venue-meta">1701 Hwy 85 N, Fort Walton Beach · By 5:00 PM</div></div></div></div><div class="venue-actions"><a class="btn btn-nav gulf" href="https://maps.google.com/?q=Hertz+Destin+Fort+Walton+Beach+Airport+VPS" target="_blank">📍 Navigate</a></div></div>
+
+        <span class="time-label">6:15 PM · Fly Home</span>
+        <div class="venue" data-type="transport"><div class="venue-top"><div class="venue-left"><span class="venue-icon">✈️</span><div><div class="venue-name">Southwest · VPS → BNA → DCA</div><div class="venue-meta">Arrives Washington 11:50 PM</div></div></div></div><p class="venue-note">1 stop in Nashville (BNA), 1h 15m layover. Home by midnight. Worth every minute.</p></div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<footer>Have an unforgettable trip. 🌊</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // Back to top button
+  const backTop = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+
+  // Active nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.sticky-nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
